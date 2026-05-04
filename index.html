@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Space Exploration - Explore the Universe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #00d4ff;
+            --secondary-color: #ff006e;
+            --dark-bg: #0a0e27;
+            --card-bg: #1a1f3a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b5d3;
+            --border-color: #00d4ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Starfield Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, white, rgba(255, 255, 255, 0.2)),
+                radial-gradient(2px 2px at 60px 70px, white, rgba(255, 255, 255, 0.3)),
+                radial-gradient(1px 1px at 50px 50px, white, rgba(255, 255, 255, 0.2)),
+                radial-gradient(1px 1px at 130px 80px, white, rgba(255, 255, 255, 0.2)),
+                radial-gradient(2px 2px at 90px 10px, white, rgba(255, 255, 255, 0.3));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            animation: twinkle 5s infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(180deg, rgba(10, 14, 39, 0.9) 0%, rgba(26, 31, 58, 0.8) 100%);
+            border-bottom: 2px solid var(--primary-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.8);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Main Container */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(255, 0, 110, 0.1) 100%);
+            border-radius: 20px;
+            margin: 2rem 0;
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.2), inset 0 0 40px rgba(255, 0, 110, 0.05);
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+            animation: glowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+            0%, 100% { text-shadow: 0 0 20px rgba(0, 212, 255, 0.6); }
+            50% { text-shadow: 0 0 40px rgba(0, 212, 255, 0.9); }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+            margin: 0.5rem;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.8), 0 0 20px rgba(255, 0, 110, 0.6);
+        }
+
+        /* Section Styles */
+        section {
+            margin: 4rem 0;
+            padding: 3rem 0;
+            scroll-margin-top: 80px;
+        }
+
+        h2 {
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.5);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        h3 {
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text {
+            background: rgba(26, 31, 58, 0.6);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .stat-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(255, 0, 110, 0.1) 100%);
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid var(--primary-color);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        /* Planets Section */
+        .planets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .planet-card {
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(26, 31, 58, 0.3) 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.1);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .planet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .planet-card:hover::before {
+            left: 100%;
+        }
+
+        .planet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.5), 0 0 20px rgba(255, 0, 110, 0.3);
+            border-color: var(--secondary-color);
+        }
+
+        .planet-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .planet-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Missions Section */
+        .missions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .mission-card {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.1) 0%, rgba(0, 212, 255, 0.1) 100%);
+            border: 2px solid var(--secondary-color);
+            border-radius: 15px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mission-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255, 0, 110, 0.3) 0%, transparent 70%);
+            border-radius: 50%;
+            margin: -50px -50px 0 0;
+        }
+
+        .mission-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(255, 0, 110, 0.5);
+            border-color: var(--primary-color);
+        }
+
+        .mission-year {
+            font-size: 0.9rem;
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .mission-card h3 {
+            margin-bottom: 1rem;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1;
+            border: 2px solid var(--primary-color);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.6);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.2) 0%, rgba(255, 0, 110, 0.2) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        /* Contact Section */
+        .contact-container {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.05) 0%, rgba(255, 0, 110, 0.05) 100%);
+            border: 2px solid var(--primary-color);
+            border-radius: 20px;
+            padding: 3rem;
+            text-align: center;
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .contact-info {
+            margin: 2rem 0;
+        }
+
+        .contact-info h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-info a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .contact-info a:hover {
+            color: var(--primary-color);
+            text-shadow: 0 0 10px rgba(0, 212, 255, 0.6);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary-color);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.6);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, rgba(26, 31, 58, 0.8) 0%, rgba(10, 14, 39, 0.95) 100%);
+            border-top: 2px solid var(--primary-color);
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-top: 4rem;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        footer p {
+            color: var(--text-secondary);
+            margin: 0.5rem 0;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-container {
+                padding: 2rem;
+            }
+
+            .gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .mission-card, .planet-card {
+                padding: 1.5rem;
+            }
+        }
+
+        /* Utility Classes */
+        .scroll-reveal {
+            animation: revealScroll 0.8s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes revealScroll {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .glow {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <a href="#home" class="logo">🚀 NASA SPACE</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About NASA</a></li>
+                <li><a href="#planets">Planets</a></li>
+                <li><a href="#missions">Missions</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <h1>Explore the Universe with NASA</h1>
+            <p>Discover the wonders of space, from distant planets to revolutionary missions that shape our understanding of the cosmos</p>
+            <div>
+                <a href="#planets" class="cta-button">Discover Planets</a>
+                <a href="#missions" class="cta-button">View Missions</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about">
+            <h2>About NASA</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission</h3>
+                    <p>
+                        The National Aeronautics and Space Administration (NASA) is the United States government agency responsible for 
+                        the civilian space program and aerospace research. Established in 1958, NASA has been at the forefront of space exploration 
+                        and scientific discovery for over six decades.
+                    </p>
+                    <p>
+                        From the Moon landing to Mars rovers, from the Hubble Space Telescope to the International Space Station, 
+                        NASA continues to push the boundaries of human knowledge and capability in space exploration.
+                    </p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-number">65+</div>
+                        <div class="stat-label">Years of Excellence</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">400+</div>
+                        <div class="stat-label">Active Missions</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">18K+</div>
+                        <div class="stat-label">Employees</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">10</div>
+                        <div class="stat-label">Space Centers</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Planets Section -->
+        <section id="planets">
+            <h2>Explore the Planets</h2>
+            <div class="planets-grid">
+                <div class="planet-card">
+                    <span class="planet-icon">☿️</span>
+                    <h3>Mercury</h3>
+                    <p>The smallest planet and closest to the Sun. Mercury has extreme temperature variations and is home to large impact craters.</p>
+                </div>
+
+                <div class="planet-card">
+                    <span class="planet-icon">♀️</span>
+                    <h3>Venus</h3>
+                    <p>Earth's sister planet with a dense, toxic atmosphere. Venus is the hottest planet in our solar system with surface temperatures exceeding 460°C.</p>
+                </div>
+
+                <div class="planet-card">
+                    <span class="planet-icon">🌍</span>
+                    <h3>Earth</h3>
+                    <p>Our home planet, the only known world to harbor life. Earth's diverse ecosystems and perfect conditions make it unique in the universe.</p>
+                </div>
+
+                <div class="planet-card">
+                    <span class="planet-icon">♂️</span>
+                    <h3>Mars</h3>
+                    <p>The Red Planet, a prime target for human exploration. Mars has evidence of ancient water and could potentially support future human colonies.</p>
+                </div>
+
+                <div class="planet-card">
+                    <span class="planet-icon">♃</span>
+                    <h3>Jupiter</h3>
+                    <p>The largest planet in our solar system. Jupiter is a gas giant with a Great Red Spot storm larger than Earth itself.</p>
+                </div>
+
+                <div class="planet-card">
+                    <span class="planet-icon">🪐</span>
+                    <h3>Saturn</h3>
+                    <p>The ringed planet, famous for its spectacular ring system. Saturn is a gas giant with numerous moons orbiting its vast atmosphere.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missions Section -->
+        <section id="missions">
+            <h2>Historic & Current Missions</h2>
+            <div class="missions-grid">
+                <div class="mission-card">
+                    <div class="mission-year">1969</div>
+                    <h3>🌙 Apollo 11</h3>
+                    <p>The historic mission that first landed humans on the Moon. Neil Armstrong and Buzz Aldrin made their historic moonwalk on July 20, 1969, fulfilling President Kennedy's vision.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-year">1972</div>
+                    <h3>🚀 Apollo 17</h3>
+                    <p>The final Apollo moon landing mission. This mission brought back 110 kg of lunar samples and conducted extensive scientific experiments on the lunar surface.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-year">1997</div>
+                    <h3>🤖 Mars Pathfinder</h3>
+                    <p>The first successful rover mission to Mars. Sojourner rover explored the Martian surface and sent back groundbreaking images and data about Mars.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-year">1990</div>
+                    <h3>🔭 Hubble Space Telescope</h3>
+                    <p>Launched into Earth's orbit to observe the universe. Hubble has revealed the age of the universe, the existence of dark energy, and distant galaxies.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-year">1998</div>
+                    <h3>🛰️ International Space Station</h3>
+                    <p>Continuous human presence in space for over 20 years. The ISS conducts scientific research and serves as a stepping stone for future space exploration.</p>
+                </div>
+
+                <div class="mission-card">
+                    <div class="mission-year">2021</div>
+                    <h3>🔴 Mars 2020 (Perseverance)</h3>
+                    <p>The most advanced Mars rover yet. Perseverance is searching for signs of ancient microbial life and testing new technologies for human Mars missions.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery">
+            <h2>Space Gallery</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">
+                Stunning images from NASA's space exploration missions and observations
+            </p>
+            <div class="gallery">
+                <a href="#" class="gallery-item">
+                    <div class="gallery-placeholder">🌌</div>
+                </a>
+                <a href="#" class="gallery-item">
+                    <div class="gallery-placeholder">🌠</div>
+                </a>
+                <a href="#" class="gallery-item">
+                    <div class="gallery-placeholder">🛸</div>
+                </a>
+                <a href="#" class="gallery-item">
+                    <div class="gallery-placeholder">🌙</div>
+                </a>
+                <a href="#" class="gallery-item">
+                    <div class="gallery-placeholder">🪐</div>
+                </a>
+                <a href="#" class="gallery-item">
+                    <div class="gallery-placeholder">☄️</div>
+                </a>
+                <a href="#" class="gallery-item">
+                    <div class="gallery-placeholder">🌟</div>
+                </a>
+                <a href="#" class="gallery-item">
+                    <div class="gallery-placeholder">🚀</div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact">
+            <h2>Get In Touch</h2>
+            <div class="contact-container">
+                <h3>Connect with NASA</h3>
+                
+                <div class="contact-info">
+                    <h4>Email</h4>
+                    <a href="mailto:info@nasa.gov">info@nasa.gov</a>
+                </div>
+
+                <div class="contact-info">
+                    <h4>Headquarters</h4>
+                    <p>NASA Headquarters<br>300 E Street SW<br>Washington, D.C. 20546</p>
+                </div>
+
+                <div class="contact-info">
+                    <h4>Phone</h4>
+                    <a href="tel:202-358-0001">(202) 358-0001</a>
+                </div>
+
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Follow NASA</h4>
+                <div class="social-links">
+                    <a href="#" class="social-link" title="Facebook">f</a>
+                    <a href="#" class="social-link" title="Twitter">𝕏</a>
+                    <a href="#" class="social-link" title="Instagram">📷</a>
+                    <a href="#" class="social-link" title="YouTube">▶</a>
+                    <a href="#" class="social-link" title="LinkedIn">in</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 NASA Space Exploration Website. All rights reserved.</p>
+        <p>Inspiring the next generation of explorers and scientists.</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#planets">Planets</a>
+            <a href="#missions">Missions</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#contact">Contact</a>
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('scroll-reveal');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all cards
+        document.querySelectorAll('.planet-card, .mission-card, .gallery-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Starfield animation effect
+        const stars = document.querySelectorAll('*');
+        document.addEventListener('mousemove', (e) => {
+            const mouseX = e.clientX / window.innerWidth;
+            const mouseY = e.clientY / window.innerHeight;
+            document.body.style.backgroundPosition = `${mouseX * 20}px ${mouseY * 20}px`;
+        });
+    </script>
+</body>
+</html>
